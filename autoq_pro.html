@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdulrahman Amer — مطور أتمتة n8n</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#05050f;
+  --bg2:#08081a;
+  --bg3:#0c0c20;
+  --c1:#00e5ff;
+  --c2:#7b2fff;
+  --c3:#00ff94;
+  --text:#e8eeff;
+  --text2:#6b7a9e;
+  --text3:#2e3554;
+  --border:rgba(255,255,255,0.06);
+  --border2:rgba(0,229,255,0.15)
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Cairo',sans-serif;overflow-x:hidden}
+
+
+
+/* NOISE TEXTURE */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.4}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:rgba(5,5,15,0.8);backdrop-filter:blur(24px);border-bottom:1px solid var(--border)}
+.logo-nav{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;letter-spacing:-1px;color:var(--text)}
+.logo-nav em{font-style:normal;color:var(--c1)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:13px;font-weight:600;letter-spacing:0.5px;transition:color 0.2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--c1);transition:width 0.3s}
+.nav-links a:hover{color:var(--c1)}
+.nav-links a:hover::after{width:100%}
+.nav-wa{display:flex;align-items:center;gap:8px;background:rgba(0,229,255,0.08);border:1px solid var(--border2);padding:9px 20px;border-radius:100px;color:var(--c1);text-decoration:none;font-size:13px;font-weight:700;transition:all 0.25s}
+.nav-wa:hover{background:var(--c1);color:#000;box-shadow:0 0 24px rgba(0,229,255,0.4)}
+.wa-dot{width:7px;height:7px;background:var(--c3);border-radius:50%;animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.7)}}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:80px 5% 60px;position:relative;overflow:hidden}
+.hero-canvas{position:absolute;inset:0;z-index:0}
+.hero-content{position:relative;z-index:2;max-width:800px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:32px}
+.eyebrow-line{width:40px;height:1px;background:var(--c1)}
+.eyebrow-text{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--c1);font-weight:600}
+.hero-name{font-family:'Space Grotesk',sans-serif;font-size:clamp(52px,8vw,110px);font-weight:700;line-height:0.9;letter-spacing:-4px;margin-bottom:8px;color:var(--text)}
+.hero-role{font-family:'Space Grotesk',sans-serif;font-size:clamp(20px,3vw,38px);font-weight:400;letter-spacing:-1px;color:var(--text2);margin-bottom:32px;overflow:hidden;white-space:nowrap}
+.typed-text{color:var(--c1);border-left:2px solid var(--c1);padding-left:2px;animation:typed-cursor 0.8s infinite}
+@keyframes typed-cursor{0%,100%{border-color:var(--c1)}50%{border-color:transparent}}
+.hero-desc{font-size:17px;color:var(--text2);line-height:1.9;max-width:560px;margin-bottom:48px;font-weight:300}
+.hero-desc strong{color:var(--text);font-weight:600}
+.hero-ctas{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.cta-primary{display:flex;align-items:center;gap:10px;background:var(--c1);color:#000;border:none;padding:16px 36px;border-radius:100px;font-size:16px;font-weight:800;cursor:pointer;font-family:'Cairo',sans-serif;text-decoration:none;transition:all 0.3s;position:relative;overflow:hidden}
+.cta-primary::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);width:200%;height:200%;background:rgba(255,255,255,0.2);border-radius:50%;transition:transform 0.5s}
+.cta-primary:hover::before{transform:translate(-50%,-50%) scale(1)}
+.cta-primary:hover{box-shadow:0 0 40px rgba(0,229,255,0.5);transform:translateY(-3px)}
+.cta-secondary{display:flex;align-items:center;gap:8px;color:var(--text2);text-decoration:none;font-size:15px;font-weight:600;transition:color 0.2s}
+.cta-secondary:hover{color:var(--c1)}
+.cta-arrow{display:inline-block;transition:transform 0.3s}
+.cta-secondary:hover .cta-arrow{transform:translateX(-6px)}
+.hero-scroll{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text3);font-size:11px;letter-spacing:3px;text-transform:uppercase;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--c1),transparent)}
+
+/* FLOATING ORBS */
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.12;pointer-events:none}
+.orb1{width:600px;height:600px;background:var(--c2);top:-200px;left:-200px;animation:drift1 12s ease-in-out infinite alternate}
+.orb2{width:500px;height:500px;background:var(--c1);bottom:-150px;right:-100px;animation:drift2 15s ease-in-out infinite alternate}
+.orb3{width:300px;height:300px;background:var(--c3);top:40%;left:40%;animation:drift3 10s ease-in-out infinite alternate}
+@keyframes drift1{0%{transform:translate(0,0)}100%{transform:translate(80px,60px)}}
+@keyframes drift2{0%{transform:translate(0,0)}100%{transform:translate(-60px,-40px)}}
+@keyframes drift3{0%{transform:translate(0,0)}100%{transform:translate(40px,-30px)}}
+
+/* STATS TICKER */
+.ticker{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:20px 0;overflow:hidden;position:relative}
+.ticker-track{display:flex;gap:80px;animation:ticker 20s linear infinite;width:max-content}
+.ticker-item{display:flex;align-items:center;gap:16px;white-space:nowrap}
+.ticker-num{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;color:var(--c1)}
+.ticker-label{font-size:13px;color:var(--text2)}
+.ticker-sep{color:var(--text3);font-size:20px}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* SECTION COMMON */
+.section{padding:100px 5%;position:relative}
+.section-label{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.section-num{font-family:'Space Grotesk',sans-serif;font-size:12px;color:var(--text3);font-weight:500}
+.section-line{flex:1;height:1px;background:var(--border)}
+.section-tag{font-size:11px;color:var(--c1);letter-spacing:3px;text-transform:uppercase;font-weight:600}
+.section-h{font-family:'Space Grotesk',sans-serif;font-size:clamp(32px,5vw,64px);font-weight:700;letter-spacing:-2px;line-height:1.05;margin-bottom:20px}
+.section-h span{color:var(--c1)}
+.section-sub{font-size:16px;color:var(--text2);max-width:520px;line-height:1.8;margin-bottom:64px}
+
+/* SERVICES */
+.services-sec{background:var(--bg)}
+.srv-list{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.srv-item{background:var(--bg);padding:40px 32px;position:relative;overflow:hidden;transition:background 0.3s;group}
+.srv-item::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--c1),transparent);transform:scaleX(0);transition:transform 0.4s}
+.srv-item:hover{background:var(--bg3)}
+.srv-item:hover::before{transform:scaleX(1)}
+.srv-num{font-family:'Space Grotesk',sans-serif;font-size:48px;font-weight:700;color:var(--text3);line-height:1;margin-bottom:20px;transition:color 0.3s}
+.srv-item:hover .srv-num{color:rgba(0,229,255,0.15)}
+.srv-title{font-size:19px;font-weight:700;margin-bottom:12px;letter-spacing:-0.5px;transition:color 0.3s}
+.srv-item:hover .srv-title{color:var(--c1)}
+.srv-desc{font-size:14px;color:var(--text2);line-height:1.7}
+.srv-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.srv-tag{font-size:11px;color:var(--text3);border:1px solid var(--border);padding:3px 10px;border-radius:4px;transition:all 0.2s}
+.srv-item:hover .srv-tag{border-color:var(--border2);color:var(--text2)}
+.srv-arrow{position:absolute;bottom:28px;left:28px;font-size:20px;opacity:0;transform:translateX(10px);transition:all 0.3s;color:var(--c1)}
+.srv-item:hover .srv-arrow{opacity:1;transform:translateX(0)}
+
+/* PROCESS */
+.process-sec{background:var(--bg2)}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin-top:64px}
+.process-grid::before{content:'';position:absolute;top:36px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent 5%,var(--border2) 20%,var(--border2) 80%,transparent 95%)}
+.process-item{padding:0 24px;position:relative}
+.p-circle{width:72px;height:72px;border-radius:50%;background:var(--bg3);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;margin-bottom:24px;position:relative;transition:all 0.3s}
+.p-circle:hover{border-color:var(--c1);box-shadow:0 0 24px rgba(0,229,255,0.2)}
+.p-num{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:var(--c1)}
+.p-title{font-size:16px;font-weight:700;margin-bottom:10px;letter-spacing:-0.3px}
+.p-desc{font-size:13px;color:var(--text2);line-height:1.65}
+
+/* ABOUT */
+.about-sec{background:var(--bg)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-left{position:relative}
+.about-big-text{font-family:'Space Grotesk',sans-serif;font-size:clamp(80px,12vw,160px);font-weight:700;letter-spacing:-8px;line-height:0.85;color:var(--bg3);user-select:none;position:absolute;top:-40px;right:-20px;z-index:0}
+.about-content{position:relative;z-index:1}
+.about-content .section-label{margin-bottom:20px}
+.about-content h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4vw,48px);font-weight:700;letter-spacing:-1.5px;margin-bottom:20px;line-height:1.1}
+.about-content h2 span{color:var(--c1)}
+.about-content p{font-size:15px;color:var(--text2);line-height:1.9;margin-bottom:20px}
+.about-skills{display:flex;flex-direction:column;gap:12px;margin-top:32px}
+.skill-row{display:flex;align-items:center;gap:16px}
+.skill-name{font-size:13px;color:var(--text2);width:140px;flex-shrink:0}
+.skill-bar{flex:1;height:2px;background:var(--border);border-radius:2px;overflow:hidden}
+.skill-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--c2),var(--c1));transition:width 1.5s ease;width:0}
+.skill-pct{font-size:12px;color:var(--text3);width:36px;text-align:left}
+.about-right{display:flex;flex-direction:column;gap:20px}
+.about-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:28px;transition:all 0.3s;position:relative;overflow:hidden}
+.about-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:linear-gradient(to bottom,var(--c1),var(--c2));transition:height 0.4s}
+.about-card:hover{border-color:var(--border2);transform:translateX(-6px)}
+.about-card:hover::before{height:100%}
+.acard-ico{font-size:28px;margin-bottom:14px}
+.acard-title{font-size:16px;font-weight:700;margin-bottom:8px}
+.acard-desc{font-size:13px;color:var(--text2);line-height:1.6}
+
+/* TESTIMONIALS */
+.testi-sec{background:var(--bg2)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px}
+.testi-card{background:var(--bg3);border:1px solid var(--border);border-radius:16px;padding:32px;position:relative;transition:all 0.3s}
+.testi-card:hover{border-color:var(--border2);transform:translateY(-4px)}
+.testi-quote{font-size:48px;line-height:1;color:var(--c1);opacity:0.3;margin-bottom:16px;font-family:'Space Grotesk',sans-serif;font-weight:700}
+.testi-text{font-size:14px;color:var(--text2);line-height:1.8;margin-bottom:24px}
+.testi-author{display:flex;align-items:center;gap:14px}
+.testi-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--c2),var(--c1));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#000;flex-shrink:0}
+.testi-name{font-size:14px;font-weight:700}
+.testi-role{font-size:12px;color:var(--text3)}
+.testi-stars{color:#fbbf24;font-size:13px;margin-bottom:4px}
+
+/* CTA SECTION */
+.cta-sec{padding:100px 5%;background:var(--bg);position:relative;overflow:hidden}
+.cta-inner{position:relative;z-index:1;text-align:center;max-width:700px;margin:0 auto}
+.cta-bg-text{position:absolute;font-family:'Space Grotesk',sans-serif;font-size:clamp(100px,15vw,200px);font-weight:700;color:var(--bg2);letter-spacing:-8px;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;user-select:none;z-index:0}
+.cta-eyebrow{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--c1);margin-bottom:20px;font-weight:600}
+.cta-h{font-family:'Space Grotesk',sans-serif;font-size:clamp(36px,6vw,80px);font-weight:700;letter-spacing:-3px;line-height:0.95;margin-bottom:24px}
+.cta-sub{font-size:16px;color:var(--text2);line-height:1.7;margin-bottom:48px}
+.cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.cta-wa{display:flex;align-items:center;gap:12px;background:var(--c1);color:#000;padding:18px 40px;border-radius:100px;font-size:17px;font-weight:800;text-decoration:none;transition:all 0.3s;font-family:'Cairo',sans-serif}
+.cta-wa:hover{box-shadow:0 0 60px rgba(0,229,255,0.5);transform:translateY(-4px) scale(1.02)}
+.cta-wa-ico{width:24px;height:24px;fill:#000}
+.cta-ghost{display:flex;align-items:center;gap:8px;color:var(--text2);border:1px solid var(--border2);padding:18px 32px;border-radius:100px;font-size:15px;font-weight:600;text-decoration:none;transition:all 0.3s;font-family:'Cairo',sans-serif}
+.cta-ghost:hover{border-color:var(--c1);color:var(--c1)}
+
+/* CONTACT */
+.contact-sec{background:var(--bg2)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:80px;align-items:start}
+.contact-info h3{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;letter-spacing:-1px;margin-bottom:16px}
+.contact-info p{font-size:14px;color:var(--text2);line-height:1.9;margin-bottom:40px}
+.c-link{display:flex;align-items:center;gap:16px;margin-bottom:20px;text-decoration:none;transition:all 0.2s;padding:14px 18px;border-radius:12px;border:1px solid transparent}
+.c-link:hover{background:var(--bg3);border-color:var(--border2)}
+.c-ico{width:44px;height:44px;border-radius:10px;background:rgba(0,229,255,0.06);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;transition:all 0.2s}
+.c-link:hover .c-ico{background:rgba(0,229,255,0.12);border-color:var(--c1)}
+.c-text{color:var(--text2);font-size:14px}
+.c-text strong{display:block;font-size:12px;color:var(--text3);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px}
+.form-wrap{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:40px;position:relative;overflow:hidden}
+.form-wrap::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at center,rgba(0,229,255,0.03) 0%,transparent 60%)}
+.fg{margin-bottom:22px;position:relative}
+.fg label{display:block;font-size:11px;font-weight:700;color:var(--text3);margin-bottom:8px;letter-spacing:1.5px;text-transform:uppercase}
+.fg input,.fg textarea,.fg select{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px 18px;color:var(--text);font-family:'Cairo',sans-serif;font-size:14px;outline:none;transition:all 0.3s}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--c1);box-shadow:0 0 0 3px rgba(0,229,255,0.08)}
+.fg textarea{height:120px;resize:none}
+.fg select option{background:var(--bg2)}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--text3)}
+.fsub{width:100%;padding:15px;background:linear-gradient(135deg,var(--c2),var(--c1));color:#000;border:none;border-radius:10px;font-size:16px;font-weight:800;cursor:pointer;font-family:'Cairo',sans-serif;transition:all 0.3s;margin-top:4px}
+.fsub:hover{opacity:0.9;transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,229,255,0.3)}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:60px 5% 32px}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:48px;gap:40px;flex-wrap:wrap}
+.f-brand .logo-nav{font-size:26px;margin-bottom:12px;display:block}
+.f-brand p{font-size:13px;color:var(--text3);max-width:260px;line-height:1.7}
+.f-links{display:flex;gap:60px}
+.f-col h4{font-size:11px;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;font-weight:700}
+.f-col a{display:block;font-size:13px;color:var(--text2);text-decoration:none;margin-bottom:10px;transition:color 0.2s}
+.f-col a:hover{color:var(--c1)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:24px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text3);flex-wrap:wrap;gap:12px}
+.f-wa-badge{display:flex;align-items:center;gap:8px;background:rgba(0,229,255,0.06);border:1px solid var(--border2);padding:8px 16px;border-radius:100px;color:var(--c1);text-decoration:none;font-size:12px;font-weight:700;transition:all 0.2s}
+.f-wa-badge:hover{background:rgba(0,229,255,0.12)}
+
+/* ANIMATIONS */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:900px){
+  .nav-links{display:none}
+  .hero-name{letter-spacing:-3px}
+  .srv-list{grid-template-columns:1fr}
+  .process-grid{grid-template-columns:1fr 1fr}
+  .process-grid::before{display:none}
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .testi-grid{grid-template-columns:1fr}
+  .cta-btns{flex-direction:column;align-items:center}
+  .f-links{gap:32px}
+  .about-big-text{display:none}
+  .footer-top{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+
+<!-- NAV -->
+<nav>
+  <a href="#" style="text-decoration:none"><img src="data:image/png;base64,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" alt="grow ai" style="height:38px;object-fit:contain"></a>
+  <ul class="nav-links">
+    <li><a href="#services">الخدمات</a></li>
+    <li><a href="#process">كيف أعمل</a></li>
+    <li><a href="#about">عني</a></li>
+    <li><a href="#contact">تواصل</a></li>
+  </ul>
+  <a href="https://wa.me/201037685410" target="_blank" class="nav-wa">
+    <div class="wa-dot"></div>
+    احجز استشارة مجانية
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">n8n Automation Expert · Egypt</span>
+    </div>
+    <div class="hero-name">Abdulrahman</div>
+    <div class="hero-name" style="color:var(--text2);font-weight:300">Amer</div>
+    <div class="hero-role" style="margin-top:16px">
+      <span id="typed-el" class="typed-text"></span>
+    </div>
+    <p class="hero-desc">
+      بساعدك تحوّل أعمالك من <strong>عمليات يدوية مرهقة</strong> إلى <strong>workflows ذكية</strong> تشتغل لوحدها — باستخدام n8n وأدوات الـ AI الأحدث في العالم.
+    </p>
+    <div class="hero-ctas">
+      <a href="https://wa.me/201037685410" target="_blank" class="cta-primary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#000"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        ابدأ مشروعك الآن
+      </a>
+      <a href="#services" class="cta-secondary">
+        اكتشف الخدمات <span class="cta-arrow">←</span>
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>scroll</span>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track" id="ticker">
+    <div class="ticker-item"><span class="ticker-num">+150</span><span class="ticker-label">عميل راضٍ</span><span class="ticker-sep">·</span></div>
+    <div class="ticker-item"><span class="ticker-num">+800</span><span class="ticker-label">Workflow منفّذ</span><span class="ticker-sep">·</span></div>
+    <div class="ticker-item"><span class="ticker-num">40h</span><span class="ticker-label">توفير أسبوعي للعميل</span><span class="ticker-sep">·</span></div>
+    <div class="ticker-item"><span class="ticker-num">99.9%</span><span class="ticker-label">Uptime مضمون</span><span class="ticker-sep">·</span></div>
+    <div class="ticker-item"><span class="ticker-num">n8n</span><span class="ticker-label">Certified Expert</span><span class="ticker-sep">·</span></div>
+    <div class="ticker-item"><span class="ticker-num">AI</span><span class="ticker-label">Agents Builder</span><span class="ticker-sep">·</span></div>
+    <!-- duplicate for seamless loop -->
+    <div class="ticker-item"><span class="ticker-num">+150</span><span class="ticker-label">عميل راضٍ</span><span class="ticker-sep">·</span></div>
+    <div class="ticker-item"><span class="ticker-num">+800</span><span class="ticker-label">Workflow منفّذ</span><span class="ticker-sep">·</span></div>
+    <div class="ticker-item"><span class="ticker-num">40h</span><span class="ticker-label">توفير أسبوعي للعميل</span><span class="ticker-sep">·</span></div>
+    <div class="ticker-item"><span class="ticker-num">99.9%</span><span class="ticker-label">Uptime مضمون</span><span class="ticker-sep">·</span></div>
+    <div class="ticker-item"><span class="ticker-num">n8n</span><span class="ticker-label">Certified Expert</span><span class="ticker-sep">·</span></div>
+    <div class="ticker-item"><span class="ticker-num">AI</span><span class="ticker-label">Agents Builder</span><span class="ticker-sep">·</span></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="section services-sec">
+  <div class="section-label reveal">
+    <span class="section-num">01</span>
+    <div class="section-line"></div>
+    <span class="section-tag">الخدمات</span>
+  </div>
+  <h2 class="section-h reveal">كل ما تحتاجه<br>من <span>أتمتة ذكية</span></h2>
+  <p class="section-sub reveal">حلول متكاملة بـ n8n وأدوات الـ AI — لأي حجم أعمال، بأي ميزانية.</p>
+  <div class="srv-list reveal">
+    <div class="srv-item">
+      <div class="srv-num">01</div>
+      <div class="srv-title">AI Agents ذكية</div>
+      <p class="srv-desc">وكلاء AI يعملون 24/7 — يردون على العملاء، يحللون البيانات، ويتخذون قرارات تلقائية بالكامل.</p>
+      <div class="srv-tags"><span class="srv-tag">GPT-4</span><span class="srv-tag">Claude AI</span><span class="srv-tag">LangChain</span></div>
+      <div class="srv-arrow">←</div>
+    </div>
+    <div class="srv-item">
+      <div class="srv-num">02</div>
+      <div class="srv-title">ربط الأنظمة والـ APIs</div>
+      <p class="srv-desc">بنربط كل أدواتك — CRM، ERP، إيميل، واتساب، سوشيال — في workflow واحد سلس.</p>
+      <div class="srv-tags"><span class="srv-tag">REST API</span><span class="srv-tag">Webhooks</span><span class="srv-tag">400+ App</span></div>
+      <div class="srv-arrow">←</div>
+    </div>
+    <div class="srv-item">
+      <div class="srv-num">03</div>
+      <div class="srv-title">بوتات واتساب وتيليجرام</div>
+      <p class="srv-desc">بوتات ذكية ترد على عملائك وتكمل الطلبات تلقائياً — بدون أي تدخل منك.</p>
+      <div class="srv-tags"><span class="srv-tag">WhatsApp API</span><span class="srv-tag">Telegram</span></div>
+      <div class="srv-arrow">←</div>
+    </div>
+    <div class="srv-item">
+      <div class="srv-num">04</div>
+      <div class="srv-title">أتمتة العمليات</div>
+      <p class="srv-desc">بنحوّل كل العمليات اليدوية إلى workflows ذكية — من استقبال الطلبات لإرسال التقارير.</p>
+      <div class="srv-tags"><span class="srv-tag">n8n</span><span class="srv-tag">Make</span><span class="srv-tag">Zapier</span></div>
+      <div class="srv-arrow">←</div>
+    </div>
+    <div class="srv-item">
+      <div class="srv-num">05</div>
+      <div class="srv-title">تقارير ولوحات تحكم</div>
+      <p class="srv-desc">لوحات تحكم تتحدث تلقائياً وتقارير تُرسل كل صباح — بدون أي تدخل يدوي.</p>
+      <div class="srv-tags"><span class="srv-tag">Google Sheets</span><span class="srv-tag">Notion</span></div>
+      <div class="srv-arrow">←</div>
+    </div>
+    <div class="srv-item">
+      <div class="srv-num">06</div>
+      <div class="srv-title">صيانة ودعم مستمر</div>
+      <p class="srv-desc">مراقبة 24/7، إصلاح فوري، وتحديث مستمر لكل workflows بتاعتك.</p>
+      <div class="srv-tags"><span class="srv-tag">Monitoring</span><span class="srv-tag">Support</span></div>
+      <div class="srv-arrow">←</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="section process-sec">
+  <div class="section-label reveal">
+    <span class="section-num">02</span>
+    <div class="section-line"></div>
+    <span class="section-tag">العملية</span>
+  </div>
+  <h2 class="section-h reveal">من الفكرة إلى<br><span>نتيجة حقيقية</span></h2>
+  <p class="section-sub reveal">4 خطوات واضحة — من أول مكالمة لحد ما تشوف الـ workflow شغّال.</p>
+  <div class="process-grid reveal">
+    <div class="process-item">
+      <div class="p-circle"><span class="p-num">01</span></div>
+      <div class="p-title">استشارة مجانية</div>
+      <p class="p-desc">نفهم احتياجاتك ونحدد أكتر العمليات اللي ممكن تتأتمت وتوفر وقتك</p>
+    </div>
+    <div class="process-item">
+      <div class="p-circle"><span class="p-num">02</span></div>
+      <div class="p-title">تصميم الـ Workflow</div>
+      <p class="p-desc">نصمم خريطة كاملة للعملية مع اختيار أفضل الأدوات والتقنيات</p>
+    </div>
+    <div class="process-item">
+      <div class="p-circle"><span class="p-num">03</span></div>
+      <div class="p-title">بناء وتطوير</div>
+      <p class="p-desc">نبني الـ workflow ونربطه مع كل أنظمتك الموجودة بدون توقف أعمالك</p>
+    </div>
+    <div class="process-item">
+      <div class="p-circle"><span class="p-num">04</span></div>
+      <div class="p-title">تسليم ومتابعة</div>
+      <p class="p-desc">نسلمك النظام شغّال ونتابع معاك لضمان أفضل أداء على المدى البعيد</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section about-sec">
+  <div class="about-grid">
+    <div class="about-left">
+      <div class="about-big-text">AQ</div>
+      <div class="about-content">
+        <div class="section-label reveal">
+          <span class="section-num">03</span>
+          <div class="section-line"></div>
+          <span class="section-tag">من أنا</span>
+        </div>
+        <h2 class="reveal">Abdulrahman Amer<br><span>مطور أتمتة</span></h2>
+        <p class="reveal">متخصص في بناء أنظمة أتمتة متكاملة باستخدام <strong>n8n</strong> و<strong>AI Agents</strong>. بساعد الشركات توفر وقتها وتكبر أسرع من خلال أتمتة عملياتهم المتكررة.</p>
+        <p class="reveal" style="color:var(--text3);font-size:14px">بدأت رحلتي في عالم الأتمتة وبقيت مقتنع إن التكنولوجيا المضبوطة مش بس بتوفر وقت — هي بتغير شكل الأعمال خالص.</p>
+        <div class="about-skills reveal" id="skills-container">
+          <div class="skill-row"><span class="skill-name">n8n Workflows</span><div class="skill-bar"><div class="skill-fill" data-w="95"></div></div><span class="skill-pct">95%</span></div>
+          <div class="skill-row"><span class="skill-name">AI Agents</span><div class="skill-bar"><div class="skill-fill" data-w="90"></div></div><span class="skill-pct">90%</span></div>
+          <div class="skill-row"><span class="skill-name">API Integration</span><div class="skill-bar"><div class="skill-fill" data-w="88"></div></div><span class="skill-pct">88%</span></div>
+          <div class="skill-row"><span class="skill-name">WhatsApp Bots</span><div class="skill-bar"><div class="skill-fill" data-w="92"></div></div><span class="skill-pct">92%</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="about-right reveal">
+      <div class="about-card">
+        <div class="acard-ico">🎯</div>
+        <div class="acard-title">التخصص الحقيقي</div>
+        <p class="acard-desc">مش بس أتمتة عادية — بنبني أنظمة ذكية تفهم سياق عملك وتتصرف صح في كل موقف.</p>
+      </div>
+      <div class="about-card">
+        <div class="acard-ico">⚡</div>
+        <div class="acard-title">سرعة التسليم</div>
+        <p class="acard-desc">معظم المشاريع بتتسلم خلال 3-7 أيام عمل — مش أسابيع وشهور.</p>
+      </div>
+      <div class="about-card">
+        <div class="acard-ico">🔒</div>
+        <div class="acard-title">ضمان الجودة</div>
+        <p class="acard-desc">كل workflow بيتسلم مع تدريب كامل ودعم مستمر لحد ما يشتغل صح 100%.</p>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:8px;flex-wrap:wrap">
+        <a href="https://www.linkedin.com/in/abdulrahman-amer-2860aa384" target="_blank" style="flex:1;min-width:140px;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--bg2);border:1px solid var(--border2);padding:12px;border-radius:10px;color:var(--text2);text-decoration:none;font-size:13px;font-weight:600;transition:all 0.2s" onmouseover="this.style.borderColor='var(--c1)';this.style.color='var(--c1)'" onmouseout="this.style.borderColor='var(--border2)';this.style.color='var(--text2)'">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </a>
+        <a href="mailto:abdulrahmanamer169@gmail.com" style="flex:1;min-width:140px;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--bg2);border:1px solid var(--border2);padding:12px;border-radius:10px;color:var(--text2);text-decoration:none;font-size:13px;font-weight:600;transition:all 0.2s" onmouseover="this.style.borderColor='var(--c1)';this.style.color='var(--c1)'" onmouseout="this.style.borderColor='var(--border2)';this.style.color='var(--text2)'">
+          ✉ إيميل
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testi-sec">
+  <div class="section-label reveal">
+    <span class="section-num">04</span>
+    <div class="section-line"></div>
+    <span class="section-tag">آراء العملاء</span>
+  </div>
+  <h2 class="section-h reveal">ماذا يقول<br><span>عملائي</span></h2>
+  <div class="testi-grid reveal">
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">وفّر علينا أكتر من 30 ساعة أسبوعياً. الـ workflow اللي بناه لمتابعة العملاء غيّر شكل الشغل عندنا تماماً. ROI حقيقي في أول أسبوعين.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">أم</div>
+        <div>
+          <div class="testi-stars">★★★★★</div>
+          <div class="testi-name">أحمد محمد</div>
+          <div class="testi-role">مدير مبيعات — شركة تقنية</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">البوت اللي عمله على واتساب بيرد على عملائي 24/7 وبيكمل الطلبات لوحده. زادت مبيعاتنا 40% في أول شهر ومحتاجتش أي موظف إضافي.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">سن</div>
+        <div>
+          <div class="testi-stars">★★★★★</div>
+          <div class="testi-name">سارة نادر</div>
+          <div class="testi-role">صاحبة متجر إلكتروني</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">ربط كل أنظمتنا في system واحد متكامل. الـ reporting بقى أوتوماتيك 100% والفريق اتفرغ لشغل أهم بكتير. محترف جداً وملتزم بالمواعيد.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">كع</div>
+        <div>
+          <div class="testi-stars">★★★★★</div>
+          <div class="testi-name">كريم عادل</div>
+          <div class="testi-role">CFO — شركة خدمات</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec">
+  <div class="cta-bg-text">AutoIQ</div>
+  <div class="cta-inner reveal">
+    <div class="cta-eyebrow">الخطوة التالية</div>
+    <h2 class="cta-h">جاهز تبدأ<br>تغيير <span style="color:var(--c1)">أعمالك؟</span></h2>
+    <p class="cta-sub">30 دقيقة بس — نحدد معاك أكتر 3 عمليات ممكن تتأتمت وتوفرلك وقت وفلوس من أول يوم.</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/201037685410" target="_blank" class="cta-wa">
+        <svg class="cta-wa-ico" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        احجز استشارة مجانية على واتساب
+      </a>
+      <a href="mailto:abdulrahmanamer169@gmail.com" class="cta-ghost">✉ أو راسلني على الإيميل</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section contact-sec">
+  <div class="section-label reveal">
+    <span class="section-num">05</span>
+    <div class="section-line"></div>
+    <span class="section-tag">تواصل</span>
+  </div>
+  <h2 class="section-h reveal">نبدأ <span>مشروعك</span><br>معاً</h2>
+  <div class="contact-grid">
+    <div class="reveal">
+      <p style="font-size:15px;color:var(--text2);line-height:1.9;margin-bottom:36px">سواء عندك فكرة واضحة أو مش عارف من فين تبدأ — اتواصل معايا وهساعدك تلاقي أفضل حل.</p>
+      <a href="https://wa.me/201037685410" target="_blank" class="c-link">
+        <div class="c-ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--c1)"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </div>
+        <div class="c-text"><strong>واتساب</strong>+20 103 768 5410</div>
+      </a>
+      <a href="mailto:abdulrahmanamer169@gmail.com" class="c-link">
+        <div class="c-ico">✉</div>
+        <div class="c-text"><strong>إيميل</strong>abdulrahmanamer169@gmail.com</div>
+      </a>
+      <a href="https://www.linkedin.com/in/abdulrahman-amer-2860aa384" target="_blank" class="c-link">
+        <div class="c-ico">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--c1)"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </div>
+        <div class="c-text"><strong>LinkedIn</strong>abdulrahman-amer-2860aa384</div>
+      </a>
+    </div>
+    <div class="form-wrap reveal">
+      <div class="fg"><label>الاسم</label><input type="text" placeholder="اسمك الكامل"></div>
+      <div class="fg"><label>واتساب أو إيميل</label><input type="text" placeholder="+20 أو email@..."></div>
+      <div class="fg">
+        <label>الخدمة المطلوبة</label>
+        <select>
+          <option>AI Agents ذكية</option>
+          <option>ربط أنظمة وAPIs</option>
+          <option>بوت واتساب/تيليجرام</option>
+          <option>أتمتة عمليات الأعمال</option>
+          <option>تقارير ولوحات تحكم</option>
+          <option>حزمة متكاملة</option>
+        </select>
+      </div>
+      <div class="fg"><label>اشرح احتياجك</label><textarea placeholder="أخبرني عن عملك وما تريد أتمتته..."></textarea></div>
+      <button class="fsub" onclick="window.open('https://wa.me/201037685410','_blank')">🚀 أرسل وافتح واتساب</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="f-brand">
+      <img src="data:image/png;base64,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" alt="grow ai" style="height:42px;object-fit:contain;margin-bottom:12px;display:block">
+      <p>أتمتة ذكية بقوة n8n — بنبني workflows تشغّل أعمالك على مدار الساعة.</p>
+    </div>
+    <div class="f-links">
+      <div class="f-col">
+        <h4>الخدمات</h4>
+        <a href="#services">AI Agents</a>
+        <a href="#services">ربط الأنظمة</a>
+        <a href="#services">بوتات ذكية</a>
+        <a href="#services">تقارير تلقائية</a>
+      </div>
+      <div class="f-col">
+        <h4>روابط</h4>
+        <a href="#about">من أنا</a>
+        <a href="#process">كيف أعمل</a>
+        <a href="#contact">تواصل</a>
+        <a href="https://www.linkedin.com/in/abdulrahman-amer-2860aa384" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 AutoIQ · Abdulrahman Amer</span>
+    <a href="https://wa.me/201037685410" target="_blank" class="f-wa-badge">
+      <div class="wa-dot"></div>
+      متاح الآن على واتساب
+    </a>
+  </div>
+</footer>
+
+<script>
+
+
+// TYPED TEXT
+const phrases=['مطور أتمتة n8n','بانٍ AI Agents','مطور Workflows','محترف API Integration'];
+let pi=0,ci=0,deleting=false;
+const el=document.getElementById('typed-el');
+function type(){
+  const phrase=phrases[pi];
+  if(!deleting){el.textContent=phrase.slice(0,++ci);if(ci===phrase.length){setTimeout(()=>{deleting=true;type()},2000);return}}
+  else{el.textContent=phrase.slice(0,--ci);if(ci===0){deleting=false;pi=(pi+1)%phrases.length}}
+  setTimeout(type,deleting?60:100);
+}
+type();
+
+// REVEAL ON SCROLL
+const reveals=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('visible'),i*80);
+    }
+  });
+},{threshold:0.1});
+reveals.forEach(r=>obs.observe(r));
+
+// SKILLS ANIMATION
+const skillsObs=new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting){
+    document.querySelectorAll('.skill-fill').forEach(bar=>{
+      bar.style.width=bar.dataset.w+'%';
+    });
+    skillsObs.disconnect();
+  }
+},{threshold:0.3});
+const sc=document.getElementById('skills-container');
+if(sc)skillsObs.observe(sc);
+
+// CANVAS PARTICLE BACKGROUND
+const canvas=document.createElement('canvas');
+canvas.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
+document.querySelector('.hero').appendChild(canvas);
+const ctx=canvas.getContext('2d');
+canvas.width=window.innerWidth;canvas.height=window.innerHeight;
+const particles=[];
+for(let i=0;i<60;i++){
+  particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,vx:(Math.random()-0.5)*0.3,vy:(Math.random()-0.5)*0.3,r:Math.random()*1.5+0.5,a:Math.random()*0.4+0.1});
+}
+function animateP(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>canvas.width)p.vx*=-1;
+    if(p.y<0||p.y>canvas.height)p.vy*=-1;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(0,229,255,${p.a})`;ctx.fill();
+  });
+  // draw lines between close particles
+  particles.forEach((p,i)=>{
+    particles.slice(i+1).forEach(p2=>{
+      const d=Math.hypot(p.x-p2.x,p.y-p2.y);
+      if(d<120){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p2.x,p2.y);ctx.strokeStyle=`rgba(0,229,255,${0.06*(1-d/120)})`;ctx.lineWidth=0.5;ctx.stroke()}
+    });
+  });
+  requestAnimationFrame(animateP);
+}
+animateP();
+window.addEventListener('resize',()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight});
+</script>
+</body>
+</html>
